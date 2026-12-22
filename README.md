@@ -32,7 +32,11 @@ This reconciles configured packages. A package installed with a Git tag or commi
 
 ## Project configuration
 
-Install and authenticate the GitHub CLI (`gh`) separately with access to the relevant project. Do not share or put credentials in this repository. Supply the GitHub Projects URL, or the project owner and number, and your reviewer identity when asked. The skill discovers the board's actual fields and options; it does not assume a particular personal project or reviewer column. It works with reviewer-specific status columns or a separate review-owner field without migrating the board. The target PR repository is `Gentleman-Programming/gentle-shell-gpui`.
+Install and authenticate the GitHub CLI (`gh`) separately with access to the relevant project. Do not share or store credentials in this repository or Engram.
+
+The skill looks in project-scoped Engram memory for the board (`gsd-review-board`) and, for the authenticated GitHub login on that board, the review column (`gsd-review-column:<owner>/<number>:<reviewer-login>`). If either is missing, provide the board URL (or owner and number) or your column when asked. Once validated, the skill saves the supplied configuration in Engram for future use. Each reviewer has a separate column entry; only identifiers and names are stored, never credentials.
+
+If Engram is unavailable or a lookup or save fails, the skill reports it and asks for the information needed for the current session; it does not claim it was saved. If remembered configuration is stale or conflicting, the skill asks for clarification rather than silently switching boards or columns. It discovers actual fields and options, and supports reviewer-specific status columns or a separate review-owner field without migrating the board. The target PR repository is `Gentleman-Programming/gentle-shell-gpui`.
 
 Listing the queue is read-only. The skill changes project fields only for an explicitly requested move and asks before reassigning another reviewer's PR. It does not impose a reviewer PR limit.
 
