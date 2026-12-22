@@ -1,6 +1,16 @@
 # GSD Reviewer Skills
 
-A Pi package of installable skills for Gentle Shell Desktop reviewers. The initial skill, `gsd-project-management`, helps inspect and manage the shared GitHub Projects PR review board; it does not review code.
+Installable Pi skills for Gentle Shell Desktop reviewers, distributed directly from GitHub without npm.
+
+## What this package offers
+
+The included `gsd-project-management` skill helps reviewers manage the shared GitHub Projects board for `Gentleman-Programming/gentle-shell-gpui`:
+
+- List the review queue and distinguish actionable PRs from those waiting for author changes.
+- Move an explicitly requested PR on the board and verify the resulting fields.
+- Work with reviewer-specific status columns or a separate review-owner field.
+
+It manages the board; it does **not** review code or change PR lifecycle, comments, or GitHub review assignments.
 
 ## Install
 
@@ -24,7 +34,7 @@ This reconciles configured packages. A package installed with a Git tag or commi
 
 Install and authenticate the GitHub CLI (`gh`) separately with access to the relevant project. Do not share or put credentials in this repository. Supply the GitHub Projects URL, or the project owner and number, and your reviewer identity when asked. The skill discovers the board's actual fields and options; it does not assume a particular personal project or reviewer column. It works with reviewer-specific status columns or a separate review-owner field without migrating the board. The target PR repository is `Gentleman-Programming/gentle-shell-gpui`.
 
-The skill reads the queue without changing it. It changes project fields only for an explicitly requested move, asks before reassigning another reviewer's PR, and does not change PR lifecycle, comments, or GitHub review assignments. It does not impose a reviewer PR limit.
+Listing the queue is read-only. The skill changes project fields only for an explicitly requested move and asks before reassigning another reviewer's PR. It does not impose a reviewer PR limit.
 
 ## Usage
 
