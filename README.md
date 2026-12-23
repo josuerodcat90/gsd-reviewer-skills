@@ -12,9 +12,25 @@ The included `gsd-project-management` skill helps reviewers manage the shared Gi
 
 It manages the board; it does **not** review code or change PR lifecycle, comments, or GitHub review assignments.
 
+### How it works
+
+The skill uses your authenticated `gh` account to inspect the board and discover its fields. It looks up board and reviewer configuration in Engram across projects; if memory is unavailable or the configuration is missing or unclear, it asks for the information needed rather than guessing. See [Project configuration](#project-configuration) for details.
+
+Queue listings are read-only. For an explicitly requested move, the skill checks the current state, asks before reassigning another reviewer's PR, and verifies the updated board fields. It reads a single board snapshot and batches live PR queries when supported, falling back to individual queries for unresolved PRs or when batching is unavailable. Incomplete results are reported, not treated as complete.
+
 ## Install
 
-After this repository is available on GitHub, install it in Pi or a Gentle Shell Desktop environment using Pi package management:
+### Gentle Shell Desktop
+
+In **Configuration > Packages**, add this package source (without `pi install`):
+
+```text
+git:github.com/josuerodcat90/gsd-reviewer-skills
+```
+
+### Terminal
+
+After this repository is available on GitHub, install it using Pi package management:
 
 ```sh
 pi install git:github.com/josuerodcat90/gsd-reviewer-skills
@@ -32,7 +48,11 @@ This reconciles configured packages. A package installed with a Git tag or commi
 
 ## Project configuration
 
-Install and authenticate the GitHub CLI (`gh`) separately with access to the relevant project. Do not share or put credentials in this repository. Supply the GitHub Projects URL, or the project owner and number, and your reviewer identity when asked. The skill discovers the board's actual fields and options; it does not assume a particular personal project or reviewer column. It works with reviewer-specific status columns or a separate review-owner field without migrating the board. The target PR repository is `Gentleman-Programming/gentle-shell-gpui`.
+Install and authenticate the GitHub CLI (`gh`) separately with access to the relevant project. Do not share or store credentials in this repository or Engram.
+
+The skill searches Engram across projects for the board (`gsd-review-board`) and, for the authenticated GitHub login on that board, the review column (`gsd-review-column:<owner>/<number>:<reviewer-login>`). It checks that matches belong to the GSD board and reviewer. Existing records stay in their owning project and scope; genuinely new entries are project-scoped to the current project. If either value is missing, provide the board URL (or owner and number) or your column when asked. Once validated, the skill saves the supplied configuration for future use. Each reviewer has a separate column entry; only identifiers and names are stored, never credentials.
+
+If Engram is unavailable or a lookup or save fails, the skill reports it and asks for the information needed for the current session; it does not infer absence or claim it was saved. If remembered configuration is stale or conflicting, including across projects, the skill asks for clarification rather than silently switching boards or columns or merging records. It discovers actual fields and options, and supports reviewer-specific status columns or a separate review-owner field without migrating the board. The target PR repository is `Gentleman-Programming/gentle-shell-gpui`.
 
 Listing the queue is read-only. The skill changes project fields only for an explicitly requested move and asks before reassigning another reviewer's PR. It does not impose a reviewer PR limit.
 
