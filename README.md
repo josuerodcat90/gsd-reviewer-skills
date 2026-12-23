@@ -12,9 +12,25 @@ The included `gsd-project-management` skill helps reviewers manage the shared Gi
 
 It manages the board; it does **not** review code or change PR lifecycle, comments, or GitHub review assignments.
 
+### How it works
+
+The skill uses your authenticated `gh` account to inspect the board and discover its fields. It looks up board and reviewer configuration in Engram across projects; if memory is unavailable or the configuration is missing or unclear, it asks for the information needed rather than guessing. See [Project configuration](#project-configuration) for details.
+
+Queue listings are read-only. For an explicitly requested move, the skill checks the current state, asks before reassigning another reviewer's PR, and verifies the updated board fields. It reads a single board snapshot and batches live PR queries when supported, falling back to individual queries for unresolved PRs or when batching is unavailable. Incomplete results are reported, not treated as complete.
+
 ## Install
 
-After this repository is available on GitHub, install it in Pi or a Gentle Shell Desktop environment using Pi package management:
+### Gentle Shell Desktop
+
+In **Configuration > Packages**, add this package source (without `pi install`):
+
+```text
+git:github.com/josuerodcat90/gsd-reviewer-skills
+```
+
+### Terminal
+
+After this repository is available on GitHub, install it using Pi package management:
 
 ```sh
 pi install git:github.com/josuerodcat90/gsd-reviewer-skills
