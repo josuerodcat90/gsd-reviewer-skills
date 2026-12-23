@@ -29,7 +29,7 @@ Use for a combined PR security and functional review. `pr-security-audit` and `p
 
 ## Execution Steps
 
-1. Establish or reuse the snapshot and exact SHA. Collect missing evidence read-only, including discussion and follow-up, and record inaccessible or truncated material.
+1. Establish or reuse the snapshot and exact SHA. Before assigning read-only GitHub evidence retrieval, check the delegate's actual available tools and permissions for the required `gh` commands; do not assume an explore delegate has shell access or that a verify delegate is always suitable. If no capable delegate is available, the coordinator may perform authorized read-only `gh` retrieval itself when runtime policies permit; otherwise record the gap. Share the same snapshot and SHA with any delegate. Collect only missing evidence, including discussion and follow-up, and record inaccessible or truncated material.
 2. Run `pr-security-audit` on the shared snapshot. Preserve its security disposition, findings, coverage and limitations.
 3. Detect the installed `pr-review-discipline` through the runtime's trusted skill discovery. If available, read its instructions and referenced methodology, then perform applicable functional evaluation using the same snapshot and security handoff. Respect optional gate applicability without performing workflow mutations. Do not copy or modify the external skill. If unavailable, record the missing functional review and installation suggestion.
 4. Check freshness as above. Give `pr-review-report` the same snapshot, exact SHA, security and functional findings, evidence and gaps. Produce one final report; generate separate GitHub or Discord drafts only when explicitly requested. Drafting is not publication.
