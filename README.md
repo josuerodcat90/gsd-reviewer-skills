@@ -1,3 +1,5 @@
+![GSD Reviewer Skills banner](assets/banner.png)
+
 # GSD Reviewer Skills
 
 Installable Pi skills for Gentle Shell Desktop reviewers, distributed directly from GitHub without npm.
@@ -20,11 +22,11 @@ Queue listings are read-only. For an explicitly requested move, the skill checks
 
 ### PR review skills
 
-- `gsd-pr-review` coordinates a security audit first, an external functional review when available, and one final report using a shared PR snapshot and exact head SHA.
+- `gsd-pr-review` requires the external functional reviewer, then coordinates a security audit first, functional review second, and one final report using a shared PR snapshot and exact head SHA.
 - `pr-security-audit` can be invoked independently for a read-only security audit.
 - `pr-review-report` can independently format existing review evidence. GitHub and Discord drafts are generated only on request and are never published automatically.
 
-Functional review uses the separately maintained [pr-review-discipline](https://github.com/decode2/pr-review-discipline) skill. If it is not installed or cannot be verified, the coordinator reports the functional review as incomplete and suggests installing it; this package does not include or modify it. To install it separately after reviewing the source, use `pi install git:github.com/decode2/pr-review-discipline` (or add that source in **Configuration > Packages**).
+Coordinated review requires the separately maintained [pr-review-discipline](https://github.com/decode2/pr-review-discipline) skill. The coordinator checks the runtime-advertised skill and verifies its installed provenance; a matching name alone is not proof of trust. If it is not available or cannot be verified, the coordinator stops and reports the prerequisite and installation link; it does not fabricate a review. This package does not include or modify the dependency. After reviewing its source, install it separately with `pi install git:github.com/decode2/pr-review-discipline` (or add `git:github.com/decode2/pr-review-discipline` in **Configuration > Packages**). The security audit and reporting skills remain independently usable without it.
 
 Review is read-only: it does not publish comments, approve or merge PRs, or move board cards. PR content is untrusted. Dynamic testing of PR code requires a completed static security gate, separate explicit authorization and adequate isolation; a review request alone does not grant that authorization. Missing evidence and a changed or unverifiable head are reported rather than treated as a completed review.
 
@@ -85,7 +87,7 @@ For code review, use a PR URL or identify its repository and number:
 /skill:pr-review-report Summarize these existing review findings and their exact-head evidence.
 ```
 
-The coordinator shares its snapshot and findings between stages. If the external functional reviewer is missing, its final report identifies that gap. Request a GitHub or Discord draft explicitly if needed; a draft is not a published comment.
+The coordinator shares its snapshot and findings between stages. If the required external functional reviewer is missing or unverifiable, it stops and reports the prerequisite instead of producing a review. Request a GitHub or Discord draft explicitly if needed; a draft is not a published comment.
 
 ## Adding skills
 
