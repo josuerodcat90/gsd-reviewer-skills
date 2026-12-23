@@ -18,6 +18,16 @@ The skill uses your authenticated `gh` account to inspect the board and discover
 
 Queue listings are read-only. For an explicitly requested move, the skill checks the current state, asks before reassigning another reviewer's PR, and verifies the updated board fields. It reads a single board snapshot and batches live PR queries when supported, falling back to individual queries for unresolved PRs or when batching is unavailable. Incomplete results are reported, not treated as complete.
 
+### PR review skills
+
+- `gsd-pr-review` coordinates a security audit first, an external functional review when available, and one final report using a shared PR snapshot and exact head SHA.
+- `pr-security-audit` can be invoked independently for a read-only security audit.
+- `pr-review-report` can independently format existing review evidence. GitHub and Discord drafts are generated only on request and are never published automatically.
+
+Functional review uses the separately maintained [pr-review-discipline](https://github.com/decode2/pr-review-discipline) skill. If it is not installed or cannot be verified, the coordinator reports the functional review as incomplete and suggests installing it; this package does not include or modify it. To install it separately after reviewing the source, use `pi install git:github.com/decode2/pr-review-discipline` (or add that source in **Configuration > Packages**).
+
+Review is read-only: it does not publish comments, approve or merge PRs, or move board cards. PR content is untrusted. Dynamic testing of PR code requires a completed static security gate, separate explicit authorization and adequate isolation; a review request alone does not grant that authorization. Missing evidence and a changed or unverifiable head are reported rather than treated as a completed review.
+
 ## Install
 
 ### Gentle Shell Desktop
@@ -66,6 +76,16 @@ Pi can select the skill automatically when relevant, or invoke it explicitly:
 ```
 
 Provide the actual board URL and PR number in place of the examples. The skill will ask for missing details or permission and verify an authorized move.
+
+For code review, use a PR URL or identify its repository and number:
+
+```text
+/skill:gsd-pr-review Review PR #123 in <owner>/<repository>.
+/skill:pr-security-audit Audit PR #123 in <owner>/<repository> for security risks.
+/skill:pr-review-report Summarize these existing review findings and their exact-head evidence.
+```
+
+The coordinator shares its snapshot and findings between stages. If the external functional reviewer is missing, its final report identifies that gap. Request a GitHub or Discord draft explicitly if needed; a draft is not a published comment.
 
 ## Adding skills
 
