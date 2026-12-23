@@ -1,6 +1,6 @@
 {
   "name": "gsd-reviewer-skills",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "private": true,
   "description": "Installable reviewer skills for Gentle Shell Desktop",
   "keywords": ["pi-package"],
